@@ -1,0 +1,21 @@
+{"appId":"com.example.demo","event":"dev.started","port":8081,"project":"<PROJECT>/.","ts":0,"url":"http://127.0.0.1:8081","v":1}
+{"avd":null,"event":"device.selected","label":"Pixel 7","serial":"R5CT123","ts":0,"v":1}
+{"event":"step.started","id":"bundle","index":1,"label":"bundle TypeScript","total":1,"ts":0,"v":1}
+{"event":"step.finished","id":"bundle","ms":0,"ok":true,"ts":0,"v":1}
+{"event":"step.started","id":"validate","index":1,"label":"validate vatra.config.json","total":4,"ts":0,"v":1}
+{"event":"step.finished","id":"validate","ms":0,"ok":true,"ts":0,"v":1}
+{"event":"step.started","id":"bundle","index":2,"label":"bundle JavaScript","total":4,"ts":0,"v":1}
+{"event":"step.finished","id":"bundle","ms":0,"ok":true,"ts":0,"v":1}
+{"event":"step.started","id":"native","index":3,"label":"compile Rust library","total":4,"ts":0,"v":1}
+{"event":"step.finished","id":"native","ms":0,"ok":true,"ts":0,"v":1}
+{"event":"step.started","id":"gradle","index":4,"label":"build Android artifact","total":4,"ts":0,"v":1}
+{"bytes":3,"event":"apk","path":"<PROJECT>/./android/app/build/outputs/apk/debug/app-debug.apk","ts":0,"v":1}
+{"event":"step.finished","id":"gradle","ms":0,"ok":true,"ts":0,"v":1}
+{"event":"step.started","id":"install","index":1,"label":"install APK on R5CT123","total":2,"ts":0,"v":1}
+{"event":"step.finished","id":"install","ms":0,"ok":true,"ts":0,"v":1}
+{"event":"step.started","id":"launch","index":2,"label":"launch com.example.demo on R5CT123","total":2,"ts":0,"v":1}
+{"event":"step.finished","id":"launch","ms":0,"ok":true,"ts":0,"v":1}
+{"event":"reload.started","generation":1,"ts":0,"v":1}
+{"event":"reload.finished","generation":1,"ms":0,"ok":true,"reason":null,"ts":0,"v":1}
+{"appId":"com.example.demo","event":"app.ready","serial":"R5CT123","ts":0,"v":1}
+{"event":"session.ended","reason":"user","ts":0,"v":1}

@@ -1,0 +1,7 @@
+{"avd":null,"event":"device.selected","label":"Pixel 7","serial":"R5CT123","ts":0,"v":1}
+{"event":"log","level":"info","message":"booted","tag":"Vatra","ts":0,"v":1}
+{"event":"log","level":"warn","message":"warming up","tag":"Vatra","ts":0,"v":1}
+{"event":"log","level":"info","message":"app restarted","tag":"Vatra","ts":0,"v":1}
+{"event":"log","level":"error","message":"FATAL EXCEPTION: main","tag":"AndroidRuntime","ts":0,"v":1}
+{"code":"NO_DEVICE","details":null,"event":"error","fix":"reconnect the device and run `vatra logs` again","message":"device R5CT123 disconnected","ts":0,"v":1}
+{"event":"session.ended","reason":"device-lost","ts":0,"v":1}

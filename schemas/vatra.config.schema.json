@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vatra.dev/schemas/vatra.config.schema.json",
+  "title": "vatra.config.json",
+  "description": "Configuration file for a Vatra App project.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "appId", "version", "versionCode"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project name."
+    },
+    "appId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "not": {
+        "pattern": "(^|\\.)(abstract|assert|boolean|break|byte|case|catch|char|class|const|continue|default|do|double|else|enum|extends|final|finally|float|for|goto|if|implements|import|instanceof|int|interface|long|native|new|package|private|protected|public|return|short|static|strictfp|super|switch|synchronized|this|throw|throws|transient|try|void|volatile|while|true|false|null)(\\.|$)"
+      },
+      "description": "Java package id with no Java keyword segment."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$",
+      "description": "Semver version."
+    },
+    "versionCode": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Positive integer version code."
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1,
+      "default": "src/index.ts",
+      "description": "Entry point path, relative to the project root."
+    },
+    "devPort": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 65535,
+      "default": 8081,
+      "description": "Development server port."
+    },
+    "android": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "minSdk": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 24
+        },
+        "targetSdk": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 34
+        },
+        "abis": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["arm64-v8a", "armeabi-v7a", "x86_64", "x86"]
+          },
+          "default": ["arm64-v8a", "armeabi-v7a", "x86_64"]
+        },
+        "renderer": {
+          "type": "string",
+          "enum": ["canvas", "native"],
+          "default": "canvas"
+        }
+      },
+      "default": {
+        "minSdk": 24,
+        "targetSdk": 34,
+        "abis": ["arm64-v8a", "armeabi-v7a", "x86_64"]
+      }
+    },
+    "icon": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "default": null,
+      "description": "Icon path or null."
+    },
+    "splash": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["backgroundColor"],
+      "properties": {
+        "backgroundColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "image": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "default": null
+        }
+      },
+      "default": {
+        "backgroundColor": "#FFFFFF",
+        "image": null
+      }
+    }
+  }
+}

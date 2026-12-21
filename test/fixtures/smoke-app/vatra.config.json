@@ -1,0 +1,10 @@
+{
+  "name": "smoke-app",
+  "appId": "com.example.smoke",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "entry": "src/index.ts",
+  "android": { "minSdk": 24, "targetSdk": 34, "abis": ["arm64-v8a"] },
+  "icon": null,
+  "splash": { "backgroundColor": "#FFFFFF", "image": null }
+}

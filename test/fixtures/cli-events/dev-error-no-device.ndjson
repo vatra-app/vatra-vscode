@@ -1,0 +1,3 @@
+{"appId":"com.example.demo","event":"dev.started","port":8081,"project":"<PROJECT>/.","ts":0,"url":"http://127.0.0.1:8081","v":1}
+{"code":"NO_DEVICE","details":null,"event":"error","fix":"connect a phone with USB debugging, or create an emulator in Android Studio (Device Manager); `vatra doctor` shows what is missing","message":"android: no device or emulator available. Fix: connect a phone with USB debugging, or create an emulator in Android Studio (Device Manager); `vatra doctor` shows what is missing","ts":0,"v":1}
+{"event":"session.ended","reason":"error","ts":0,"v":1}

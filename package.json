@@ -1,0 +1,304 @@
+{
+  "name": "vatra-vscode",
+  "displayName": "Vatra",
+  "description": "Vatra App tooling for VS Code: environment checks and editor integration for Vatra projects.",
+  "version": "0.1.1",
+  "publisher": "vatra-app",
+  "author": {
+  "name": "Vatra App"
+},
+"repository": {
+  "type": "git",
+  "url": "YOUR_ACTUAL_PUBLIC_GIT_REPOSITORY_URL"
+},
+"homepage": "YOUR_ACTUAL_PROJECT_WEBSITE",
+"bugs": {
+  "url": "YOUR_ACTUAL_ISSUES_URL"
+},
+"keywords": [
+  "vatra",
+  "vatra-app",
+  "android",
+  "rust",
+  "typescript",
+  "mobile-development"
+],
+"galleryBanner": {
+  "color": "#171717",
+  "theme": "dark"
+},
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./dist/extension.js",
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "workspaceContains:vatra.config.json"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Vatra runs project tools (the vatra CLI, adb, Gradle) which can execute code from the workspace."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Vatra needs a local folder."
+    }
+  },
+  "vatraCompatibleCli": ">=0.1.0-preview.2 <0.2.0",
+  "scripts": {
+    "typecheck": "node ./node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "build": "node esbuild.mjs",
+    "build:prod": "node esbuild.mjs --production",
+    "package": "npm run build:prod && node scripts/package-vsix.mjs",
+    "test": "node esbuild.mjs --test && node --test \".test-out/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "contributes": {
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          "vatra.config.json"
+        ],
+        "url": "./schemas/vatra.config.schema.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/typescriptreact.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "vatra.selectDevice",
+        "title": "Select Device",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.refreshDevices",
+        "title": "Refresh Devices",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.dev.start",
+        "title": "Start Dev Session",
+        "category": "Vatra",
+        "enablement": "!vatra.devRunning"
+      },
+      {
+        "command": "vatra.dev.stop",
+        "title": "Stop Dev Session",
+        "category": "Vatra",
+        "enablement": "vatra.devRunning"
+      },
+      {
+        "command": "vatra.dev.restart",
+        "title": "Restart Dev Session",
+        "category": "Vatra",
+        "enablement": "vatra.devRunning"
+      },
+      {
+        "command": "vatra.run",
+        "title": "Run on Device",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.build.debug",
+        "title": "Build (Debug)",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.build.release",
+        "title": "Build (Release)",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.clean",
+        "title": "Clean Build Files",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.doctor",
+        "title": "Doctor",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.showOutput",
+        "title": "Show Output",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.openConfig",
+        "title": "Open vatra.config.json",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.showGettingStarted",
+        "title": "Show Getting Started",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.logs.start",
+        "title": "Start Logs",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.logs.stop",
+        "title": "Stop Logs",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.logs.clear",
+        "title": "Clear Logs",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.environment.recheck",
+        "title": "Re-check Environment",
+        "category": "Vatra"
+      },
+      {
+        "command": "vatra.environment.copyFix",
+        "title": "Copy Fix Command",
+        "category": "Vatra"
+      }
+    ],
+    "configuration": {
+      "title": "Vatra",
+      "properties": {
+        "vatra.cliPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Absolute path to the `vatra` executable. Leave empty to use the project's node_modules/.bin/vatra, then PATH. Only user settings apply (machine scope) so a repository cannot redirect it."
+        },
+        "vatra.commandTimeoutSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 600,
+          "scope": "window"
+        },
+        "vatra.deviceRefreshSeconds": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "maximum": 60,
+          "scope": "window"
+        },
+        "vatra.allAbis": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window"
+        },
+        "vatra.autoStartDev": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window"
+        },
+        "vatra.bootTimeoutSeconds": {
+          "type": "number",
+          "default": 120,
+          "minimum": 30,
+          "maximum": 900,
+          "scope": "window"
+        },
+        "vatra.logs.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "markdownDescription": "Automatically stream `vatra logs` while a dev session is running."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vatra",
+          "title": "Vatra",
+          "icon": "media/vatra.svg"
+        }
+      ]
+    },
+    "views": {
+      "vatra": [
+        {
+          "id": "vatra.project",
+          "name": "Project",
+          "icon": "media/vatra.svg"
+        },
+        {
+          "id": "vatra.devices",
+          "name": "Devices",
+          "icon": "media/vatra.svg"
+        },
+        {
+          "id": "vatra.environment",
+          "name": "Environment",
+          "icon": "media/vatra.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "vatra.project",
+        "contents": "No Vatra project found in this folder.\n[Open getting started](command:vatra.showGettingStarted)",
+        "when": "!vatra.hasProject"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "vatra.refreshDevices",
+          "when": "view == vatra.devices",
+          "group": "navigation",
+          "icon": "$(refresh)"
+        },
+        {
+          "command": "vatra.environment.recheck",
+          "when": "view == vatra.environment",
+          "group": "navigation",
+          "icon": "$(refresh)"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "vatra.run",
+          "when": "view == vatra.devices && viewItem == vatra.device.ready",
+          "group": "inline"
+        },
+        {
+          "command": "vatra.selectDevice",
+          "when": "view == vatra.devices && viewItem == vatra.device.ready",
+          "group": "inline"
+        },
+        {
+          "command": "vatra.environment.copyFix",
+          "when": "view == vatra.environment && viewItem == vatra.env.fix",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.8"
+    }
+  }
+}

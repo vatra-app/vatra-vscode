@@ -1,0 +1,3 @@
+{"appId":"com.example.demo","event":"dev.started","port":8081,"project":"<PROJECT>/.","ts":0,"url":"http://127.0.0.1:8081","v":1}
+{"code":"AMBIGUOUS_DEVICE","details":{"targets":[{"avd":null,"detail":"USB","kind":"phone","label":"Pixel 7","serial":"R5CT123","state":"ready"},{"avd":null,"detail":"USB","kind":"phone","label":"Galaxy S24","serial":"R5CT456","state":"ready"}]},"event":"error","fix":"pass --device <serial|avd name>","message":"android: several devices are available and this is not an interactive terminal. Fix: pass --device <serial|avd name>\n  R5CT123  Pixel 7 (phone USB, ready)\n  R5CT456  Galaxy S24 (phone USB, ready)","ts":0,"v":1}
+{"event":"session.ended","reason":"error","ts":0,"v":1}

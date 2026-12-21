@@ -1,0 +1,13 @@
+src/**
+test/**
+.test-out/**
+node_modules/**
+esbuild.mjs
+tsconfig.json
+scripts/**
+**/*.map
+.vscode/**
+package-lock.json
+.gitignore
+.npmrc
+urls.allowlist
