@@ -2,18 +2,18 @@
   "name": "vatra-vscode",
   "displayName": "Vatra",
   "description": "Vatra App tooling for VS Code: environment checks and editor integration for Vatra projects.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "vatra-app",
   "author": {
   "name": "Vatra App"
 },
 "repository": {
   "type": "git",
-  "url": "YOUR_ACTUAL_PUBLIC_GIT_REPOSITORY_URL"
+  "url": "https://github.com/vatra-app/vatra-vscode.git"
 },
-"homepage": "YOUR_ACTUAL_PROJECT_WEBSITE",
+"homepage": "https://vatra.dev",
 "bugs": {
-  "url": "YOUR_ACTUAL_ISSUES_URL"
+  "url": "https://github.com/vatra-app/vatra-vscode/issues"
 },
 "keywords": [
   "vatra",
