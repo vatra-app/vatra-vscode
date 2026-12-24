@@ -21,29 +21,46 @@ supported for existing CLI users and automation; pass `--help` for options.
 
 ## Develop and build
 
-Every generated project pins `@vatra-app/cli` in `devDependencies` at the
-framework version, so `npm install` is enough — no global CLI install is
-required, and `npm run` executes the project-local CLI through
-`node_modules/.bin/vatra`:
+Every generated project pins `@vatra-app/cli` and
+`@vatra-app/client-android` in `devDependencies` at the framework version,
+so `npm install` is enough — no global CLI install is required, and
+`npm run` executes the project-local CLI through `node_modules/.bin/vatra`:
 
 1. `cd myapp`
-2. Verify the toolchain: `<pm> run doctor` (e.g. `npm run doctor`).
-3. Develop: `<pm> run dev` — builds `bundle.js`/`bundle.rbc`, serves them on
-   the configured `devPort`, watches for changes, and pushes the bundle to a
-   connected Android device over `adb`. On a fresh project it first builds,
-   installs and launches the debug APK, recording the install fingerprint in
-   `build/install-state.json` (reusing it on later runs unless the native
-   inputs change; `npm run dev -- --reinstall` forces a fresh install,
-   `--no-install` skips it). With `--push` (the default), `dev` selects one
-   target before building and uses that serial for the session; a ready
-   device is used directly, while several devices or stopped AVDs open the
-   interactive chooser (a stopped AVD is started for you). If the device
-   disconnects, the session waits for that serial to reconnect and resumes
-   deploying. Use `--no-push` for server-only work. Every reload is
-   confirmed by the app on the `Vatra` logcat tag.
-4. Build an APK: `<pm> run build` (`vatra build android`; pass `--esbuild`
-   or set `VATRA_ESBUILD` when esbuild is not resolvable).
+2. Install Vatra Go on your phone (one time, USB debugging connected):
+   `npx vatra client install`; check it with `npx vatra client status`.
+3. Develop: `<pm> run dev` — bundles `src/` to `bundle.js`/`bundle.rbc`,
+   serves them from a token-scoped dev server (no Gradle, no Rust, no APK
+   build), prints the URL and a QR code, and watches for changes. Scan the
+   QR code with the phone camera; Android opens the direct `vatra://dev`
+   deep link in Vatra Go automatically (no confirmation dialog) over
+   LAN/Wi-Fi. Alternatively use `<pm> run dev:device` (`vatra dev --open`)
+   to resolve a connected device/emulator, verify the client runtime and
+   launch the deep link directly; USB/emulator targets use `adb reverse`
+   when available and fall back to the direct LAN URL when it is not.
+   Vatra Go reloads the app when the server reports a new bundle generation
+   and streams `console.*` output back to the terminal; `<n> device(s)
+   connected (LAN: <x>, USB/ADB: <y>)` shows live sessions split by
+   transport.
+4. Build an APK: `<pm> run build` (`vatra build android --profile preview`,
+   which produces a release APK. For production, run `<pm> run release`,
+   `<pm> run release` for production; pass `--esbuild` or set
+   `VATRA_ESBUILD` when esbuild is not resolvable).
 5. Install the produced APK on a device or emulator and launch it.
+
+The legacy push-based dev flow — Gradle debug APK + `adb` bundle pushes —
+remains available as `vatra dev --dev-build` (see the project README's
+"Development builds (custom native code)" section).
+
+Generated projects have no `android/` folder. The CLI generates the native
+Android project on demand at `.vatra/native/android` from the packaged host
+template; `npx vatra prebuild android` does it explicitly and skips work when
+the inputs are unchanged. `npx vatra prebuild android --eject` writes
+`./android` and records `android.eject = true`; from then on builds use that
+folder and never regenerate it. Optional `icon` must be a square PNG between
+512 and 2048 px (copied to `mipmap-xxxhdpi/ic_launcher.png`; Android scales
+it for lower-density launchers), `android.iconBackground` sets the adaptive
+icon background, and `scheme` adds a deep-link intent filter.
 
 A global install (`npm install -g @vatra-app/cli`) is optional and only adds
 the bare `vatra` command. The template pre-approves esbuild's install script

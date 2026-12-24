@@ -11,7 +11,7 @@ import {
 } from "../src/core/cli";
 import { cliScript, fakeCli, projectCli, tempDir } from "./helpers";
 
-const VERSION_SCRIPT = `console.log("vatra 0.1.0-preview.6 (engine 0123456789abcdef)");`;
+const VERSION_SCRIPT = `console.log("vatra 0.1.1-preview.3 (engine 0123456789abcdef)");`;
 
 test("cli_resolution_prefers_setting", async () => {
   const dir = tempDir();
@@ -28,7 +28,7 @@ test("cli_resolution_prefers_setting", async () => {
   });
   assert.equal(info.path, setting);
   assert.equal(info.source, "setting");
-  assert.equal(info.version, "0.1.0-preview.6");
+  assert.equal(info.version, "0.1.1-preview.3");
   assert.equal(info.engineHash, "0123456789abcdef");
 });
 
@@ -104,7 +104,7 @@ test("cli_version_parse_and_mismatch_error", async () => {
     workspaceRoot: join(dir, "ws"),
     pathEnv: "",
   });
-  assert.equal(info.version, "0.1.0-preview.6");
+  assert.equal(info.version, "0.1.1-preview.3");
   assert.equal(info.engineHash, "0123456789abcdef");
 
   const bad = fakeCli(join(dir, "bad"), "vatra", `console.log("not a version");`);

@@ -7,6 +7,7 @@ test("semver_table", () => {
   const range = ">=0.1.0-preview.2 <0.2.0";
   const cases: Array<[string, string, boolean]> = [
     ["0.1.0-preview.6", range, true],
+    ["0.1.1-preview.3", ">=0.1.0-preview.9 <0.2.0", true],
     ["0.1.0-preview.2", range, true],
     ["0.1.0-preview.1", range, false],
     ["0.1.0", range, true],

@@ -99,6 +99,31 @@ test("session_error_ambiguous_from_fixture", async () => {
   );
 });
 
+test("extension_maps_adb_unavailable", async () => {
+  mock.reset();
+  const scheduler = new FakeScheduler();
+  const reporter = new ErrorReporter({
+    vscode: vscodeMock,
+    scheduler,
+    actions: {
+      chooseDevice: () => {},
+      runDoctor: () => {},
+      showOutput: () => {},
+      openConfig: () => {},
+      restartReinstall: () => {},
+    },
+  });
+  const events = fixtureEvents("dev-error-adb-unavailable.ndjson");
+  const errorEvent = events.find((event) => event.event === "error");
+  assert.ok(errorEvent, "fixture has an error event");
+  reporter.report(errorEvent);
+  await new Promise((r) => setImmediate(r));
+  const errorMessage = mock.messages.find((m) => m.kind === "error");
+  assert.ok(errorMessage, "expected one error notification");
+  assert.deepEqual(errorMessage.items, ["Show Output", "Run Doctor"]);
+  assert.match(errorMessage.text, /ADB_UNAVAILABLE|adb is not responding/);
+});
+
 test("notification_deduplicated_within_10s", async () => {
   mock.reset();
   const scheduler = new FakeScheduler();

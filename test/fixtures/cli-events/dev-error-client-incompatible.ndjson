@@ -1,0 +1,3 @@
+{"appId":"com.example.demo","event":"dev.started","port":8081,"project":"<PROJECT>/./","ts":0,"url":"http://127.0.0.1:8081","v":1}
+{"code":"CLIENT_INCOMPATIBLE","details":null,"event":"error","fix":null,"message":"Vatra Go on Pixel 7 is runtime 2; this project needs runtime 1. Fix: run `vatra client install`","ts":0,"v":1}
+{"event":"session.ended","reason":"error","ts":0,"v":1}

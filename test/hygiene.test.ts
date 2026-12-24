@@ -67,7 +67,7 @@ test("manifest_flags", () => {
   const untrusted = capabilities.untrustedWorkspaces as Record<string, unknown>;
   assert.equal(untrusted.supported, false);
   assert.deepEqual(manifest.extensionKind, ["workspace"]);
-  assert.equal(manifest.vatraCompatibleCli, ">=0.1.0-preview.2 <0.2.0");
+  assert.equal(manifest.vatraCompatibleCli, ">=0.1.0-preview.9 <0.2.0");
 
   const configuration = (
     manifest.contributes as Record<string, unknown>

@@ -1,0 +1,3 @@
+{"appId":"com.example.demo","event":"dev.started","port":8081,"project":"<PROJECT>/.","ts":0,"url":"http://127.0.0.1:8081","v":1}
+{"code":"ADB_UNAVAILABLE","details":null,"event":"error","fix":"run `adb kill-server` then `adb start-server`; make sure only one adb version is installed (`which -a adb`). adb log: /tmp/adb.1000.log","message":"adb is not responding (/opt/android/platform-tools/adb, 34.0.5-10939737). Fix: run `adb kill-server` then `adb start-server`; make sure only one adb version is installed (`which -a adb`). adb log: /tmp/adb.1000.log","ts":0,"v":1}
+{"event":"session.ended","reason":"error","ts":0,"v":1}

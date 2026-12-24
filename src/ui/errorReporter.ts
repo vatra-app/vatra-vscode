@@ -36,6 +36,7 @@ function buttonsFor(code: string): string[] {
       return ["Choose Device", "Run Doctor"];
     case "BUILD_FAILED":
     case "INSTALL_FAILED":
+    case "ADB_UNAVAILABLE":
       return ["Show Output", "Run Doctor"];
     case "TOOL_MISSING":
     case "CONFIG_INVALID":

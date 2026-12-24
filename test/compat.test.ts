@@ -67,7 +67,7 @@ test("compat_warning_once_per_session", async () => {
   assert.equal(compatWarnings().length, 1);
   const warning = compatWarnings()[0];
   assert.ok(warning);
-  assert.match(warning.text, /supports vatra >=0\.1\.0-preview\.2 <0\.2\.0/);
+  assert.match(warning.text, /supports vatra >=0\.1\.0-preview\.9 <0\.2\.0/);
   assert.match(warning.text, /found 9\.9\.9/);
   assert.deepEqual(warning.items, ["Show Output", "Dismiss"]);
 
@@ -80,7 +80,7 @@ test("compat_warning_once_per_session", async () => {
 });
 
 test("compat_ok_silent", async () => {
-  setup("vatra 0.1.0-preview.6 (engine 0123456789abcdef)");
+  setup("vatra 0.1.1-preview.3 (engine 0123456789abcdef)");
   await settle();
   assert.equal(compatWarnings().length, 0);
   assert.equal(

@@ -54,7 +54,7 @@
       "description": "Vatra needs a local folder."
     }
   },
-  "vatraCompatibleCli": ">=0.1.0-preview.2 <0.2.0",
+  "vatraCompatibleCli": ">=0.1.0-preview.9 <0.2.0",
   "scripts": {
     "typecheck": "node ./node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
     "build": "node esbuild.mjs",

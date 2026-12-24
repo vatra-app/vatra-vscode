@@ -21,7 +21,7 @@ import { mock, mockContext, Uri } from "./mocks/vscode";
 
 const CLI_SCRIPT = `const a = process.argv.slice(2);
 if (a[0] === "--version") {
-  console.log("vatra 0.1.0-preview.6 (engine 0123456789abcdef)");
+  console.log("vatra 0.1.1-preview.3 (engine 0123456789abcdef)");
   process.exit(0);
 }
 if (a[0] === "devices" && a[1] === "--json") {

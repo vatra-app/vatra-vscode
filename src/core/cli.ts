@@ -33,7 +33,7 @@ export interface CliInfo {
   path: string;
   /** Which resolution step produced this path. */
   source: CliSource;
-  /** Version string from `vatra --version` (for example `0.1.0-preview.6`). */
+  /** Version string from `vatra --version` (for example `0.1.1-preview.3`). */
   version: string;
   /** Engine hash reported by `vatra --version`. */
   engineHash: string;

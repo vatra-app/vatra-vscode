@@ -139,7 +139,7 @@ export function fakeSpawn(
 export const FAKE_CLI: CliInfo = {
   path: "/fake/vatra",
   source: "setting",
-  version: "0.1.0-preview.6",
+  version: "0.1.1-preview.3",
   engineHash: "0123456789abcdef",
 };
 
@@ -164,7 +164,7 @@ export function fakeCli(dir: string, name: string, script: string): string {
 /** Script body that answers `--version` and `doctor --json`. */
 export function cliScript(
   doctorJson: unknown,
-  version = "0.1.0-preview.6",
+  version = "0.1.1-preview.3",
 ): string {
   return `const args = process.argv.slice(2);
 if (args[0] === "--version") {
