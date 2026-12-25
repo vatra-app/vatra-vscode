@@ -39,7 +39,7 @@
     "entry": {
       "type": "string",
       "minLength": 1,
-      "default": "src/index.ts",
+      "default": "vatra-entry/index.ts",
       "description": "Entry point path, relative to the project root."
     },
     "devPort": {
@@ -64,7 +64,7 @@
         "targetSdk": {
           "type": "integer",
           "minimum": 1,
-          "default": 34
+          "default": 36
         },
         "abis": {
           "type": "array",
@@ -107,7 +107,7 @@
       },
       "default": {
         "minSdk": 24,
-        "targetSdk": 34,
+        "targetSdk": 36,
         "abis": [
           "arm64-v8a",
           "armeabi-v7a",
@@ -189,6 +189,242 @@
         }
       },
       "description": "Build profiles (development, preview, production) and per-profile overrides."
+    },
+    "fonts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "family": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "integer"
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "italic"
+            ]
+          }
+        },
+        "required": [
+          "family",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Declarative least-privilege capability policy. Missing or false capabilities are denied. Sensitive/restricted capabilities require a non-empty reason when allowed.",
+      "properties": {
+        "internet": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Normal tier: basic HTTPS/internet access."
+        },
+        "networkState": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Normal tier: read network connectivity state."
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Foreground-sensitive tier: camera access. Requires reason when allowed."
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Foreground-sensitive tier: foreground location. Requires reason when allowed."
+        },
+        "microphone": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Foreground-sensitive tier: microphone recording. Requires reason when allowed."
+        },
+        "sensors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Foreground-sensitive tier: body/sensor access. Requires reason when allowed."
+        },
+        "backgroundLocation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Restricted tier: background location. Requires reason when allowed."
+        },
+        "backgroundTasks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Restricted tier: foreground services and persistent background work. Requires reason when allowed."
+        },
+        "cleartextHttp": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            },
+            "hosts": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Cleartext HTTP host allowlist (host or host:port, no scheme or wildcard). Required when allow is true."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Restricted tier: allowlisted cleartext HTTP. Requires hosts and reason when allowed."
+        },
+        "broadStorage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean",
+              "description": "Explicit opt-in (true) or explicit deny (false)."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable rationale; required when allow is true for foreground_sensitive or restricted capabilities. Maps to future iOS Info.plist usage descriptions."
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "description": "Restricted tier: broad shared/external storage access. Requires reason when allowed."
+        }
+      }
     }
   },
   "$defs": {
