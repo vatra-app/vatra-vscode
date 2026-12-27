@@ -5,28 +5,28 @@
   "version": "0.1.2",
   "publisher": "vatra-app",
   "author": {
-  "name": "Vatra App"
-},
-"repository": {
-  "type": "git",
-  "url": "https://github.com/vatra-app/vatra-vscode.git"
-},
-"homepage": "https://vatra.dev",
-"bugs": {
-  "url": "https://github.com/vatra-app/vatra-vscode/issues"
-},
-"keywords": [
-  "vatra",
-  "vatra-app",
-  "android",
-  "rust",
-  "typescript",
-  "mobile-development"
-],
-"galleryBanner": {
-  "color": "#171717",
-  "theme": "dark"
-},
+    "name": "Vatra App"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vatra-app/vatra-vscode.git"
+  },
+  "homepage": "https://vatra.dev",
+  "bugs": {
+    "url": "https://github.com/vatra-app/vatra-vscode/issues"
+  },
+  "keywords": [
+    "vatra",
+    "vatra-app",
+    "android",
+    "rust",
+    "typescript",
+    "mobile-development"
+  ],
+  "galleryBanner": {
+    "color": "#171717",
+    "theme": "dark"
+  },
   "license": "Apache-2.0",
   "engines": {
     "vscode": "^1.85.0"

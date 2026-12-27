@@ -68,6 +68,17 @@ for npm 12+ (`allowScripts` in `package.json`) and pnpm 11/12
 (`allowBuilds` in `pnpm-workspace.yaml`), pinned to the verified
 `esbuild@0.28.2`; all other dependency scripts stay blocked by default.
 
+## The starter screen
+
+The generated app opens on one screen: a centred Material 3 card with a tap
+counter, a native filled button and a caption. Colours are Material 3 roles
+(`useColors()` in `src/theme.ts`), sizes and type come from the same token
+file, and `src/App.tsx` contains no colour literals. `theme.dynamicColor` is
+`false` in `vatra.config.json`, so the screen uses the baseline scheme; set
+it to `true` to follow the wallpaper on Android 12+. See
+`docs/design/starter.md` in the framework repository for the layout, roles
+and type scale.
+
 ## Choosing a device
 
 `vatra dev` and `vatra run android` share one device-selection path. It picks
